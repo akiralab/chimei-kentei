@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地名読み検定 — 答案用紙テーマ スタイルガイド</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- フォント（index.html と同じ 5 書体）は theme-preview.css の @font-face で同梱ぶんを読む -->
+    <!-- fonts.css + tokens.css + theme.css の結合コピー（正本は src/styles/）。相対パスなので file:// でも開ける
+         （file:// では public/fonts/ を辿れないので書体はフォールバックになる。配信先では読める） -->
+    <link rel="stylesheet" href="./theme-preview.css" />
+    <style>
+      /* ここから下はプレビュー専用の飾り。テーマの部品ではない（.preview-* 接頭辞） */
+
+      /* 本番は 1 画面＝1 枚でページがスクロールしない（theme.css が body に
+         overflow: hidden を掛ける）。このページだけは 4 画面を縦に並べて
+         見比べたいので解除し、各画面を .board（= 100dvh）1 つずつで包む。 */
+      html,
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      .preview-label {
+        width: 100%;
+        max-width: var(--paper-max);
+        margin: var(--space-6) auto var(--space-2);
+        font-family: var(--font-display);
+        font-size: var(--fs-md);
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .preview-note {
+        width: 100%;
+        max-width: var(--paper-max);
+        margin: 0 auto var(--space-2);
+        font-size: var(--fs-xs);
+        color: rgba(255, 255, 255, 0.5);
+      }
+      /* 下タブバーは本番では position: fixed（画面の底）。このページは 1 枚に複数の画面を
+         縦に並べるので、見本のときだけ流し込みに戻して黒板の底に置く */
+      .preview-tabbar .tabbar {
+        position: static;
+        width: 100%;
+      }
+      .preview-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+        margin: var(--space-4) 0;
+      }
+      .preview-hr {
+        margin: var(--space-5) 0 var(--space-4);
+        border: 0;
+        border-top: 1px dashed var(--color-rule-strong);
+      }
+      .preview-h {
+        margin: 0 0 var(--space-2);
+        font-family: var(--font-body);
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--color-pencil);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================================================================
+         各ブロックは「1 画面 = .board 1 つ（100dvh）」。
+         ページスクロールなしで操作できるかは、ブロック内の用紙が
+         黒板からはみ出していないかで見る。
+         ================================================================ -->
+
+    <p class="preview-label">① 表紙（.cover-bar・.cover--home）</p>
+    <p class="preview-note">
+      主役のボタンは 1 つだけ。押せる物は枠・矢印・下線のどれかで見せ、押せない飾りは置かない。
+      題名・連続日数の印・「？」は用紙の外（黒板の上の帯）。線の絵は components/LineIcon.tsx と同じ
+    </p>
+    <div class="board preview-tabbar">
+      <header class="cover-bar">
+        <h1 class="cover-bar__title">地名読み検定</h1>
+        <p class="cover-bar__streak"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" /></svg>3日連続</p>
+        <a class="btn cover-bar__help" href="#/howto" aria-label="どうやって遊ぶの？">？</a>
+      </header>
+      <section class="paper cover cover--home">
+        <div class="cover__lead">
+          <h2 class="cover__heading">今日の地名・11月29日</h2>
+          <p class="cover__place">
+            <span class="cover__place-kanji" style="--place-len: 3">四條畷<span class="q-suffix">［市］</span></span>
+            <span class="cover__place-pref">大阪府・読めますか？</span>
+          </p>
+        </div>
+        <div class="cover__main">
+          <button class="btn btn--primary cover__go" type="button">今日の10問で答える<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <p class="cover__go-note">
+            <span class="cover__nowrap">全国の難読地名から10問。</span><span class="cover__nowrap">だれでも同じ問題</span>
+          </p>
+        </div>
+        <section class="cover__more">
+          <h2 class="cover__divider">ほかの遊び方</h2>
+          <div class="cover__cards">
+            <div class="cover__card cover__town">
+              <button class="cover__card-go" type="button">
+                <svg class="cover__card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>
+                <span class="cover__card-title">あなたの町</span>
+                <span class="cover__card-sub">練馬区の町名 <span class="cover__nowrap">44問</span></span>
+              </button>
+              <button class="cover__town-change" type="button">挑戦状</button>
+            </div>
+            <div class="cover__card">
+              <button class="cover__card-go" type="button">
+                <svg class="cover__card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2" /><circle cx="16" cy="6" r="2" /><circle cx="8" cy="12" r="2" /><circle cx="16" cy="18" r="2" /></svg>
+                <span class="cover__card-title">えらんで出題</span>
+                <span class="cover__card-sub"><span class="cover__nowrap">県・難しさを</span><span class="cover__nowrap">決める</span></span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <button class="cover__carrier" type="button">
+          <img class="carrier-art" src="./carrier/panda-2.webp" alt="" width="48" height="48" />
+          <span class="cover__carrier-body">
+            <span class="cover__carrier-line">
+              <span class="cover__carrier-title">配達班長</span>
+              <span class="cover__carrier-next">次の段階まで あと80</span>
+            </span>
+            <span class="cover__carrier-bar" aria-hidden="true"><span class="cover__carrier-fill" style="width: 33%"></span></span>
+          </span>
+          <svg class="cover__carrier-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </section>
+      <nav class="tabbar" aria-label="メインメニュー">
+        <a class="tabbar__item is-current" href="#/" aria-current="page"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M14 7l3 3" /></svg><span class="tabbar__label">検定</span></a>
+        <a class="tabbar__item" href="#/atlas"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /></svg><span class="tabbar__label">地名帳</span></a>
+        <a class="tabbar__item" href="#/ranking"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10" /></svg><span class="tabbar__label">順位</span></a>
+        <a class="tabbar__item" href="#/review"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6" /><path d="M4 4v5h5" /></svg><span class="tabbar__label">見直し</span></a>
+      </nav>
+    </div>
+
+    <p class="preview-label">② 範囲選択</p>
+    <p class="preview-note">
+      .pref-grid は auto-fill なので 375px で 3〜4 列、1024px で 7 列前後。47 件が入りきらない高さでは
+      .pref-grid の中だけがスクロールし、見出しと下のボタンは残る
+    </p>
+    <div class="board">
+      <section class="paper">
+        <header class="paper__header">
+          <h2 class="paper__title">出題範囲</h2>
+          <div class="field">
+            <span class="field__label">市区町村</span>
+            <input class="field__input" type="search" placeholder="匝瑳市 など" />
+          </div>
+        </header>
+
+        <p class="q-prompt">
+          都道府県を 1 つ選ぶか、空欄のまま<span class="marker marker--yellow">全国</span>で挑戦します。
+        </p>
+
+        <div class="mode-switch" role="group" aria-label="難易度">
+          <button class="mode-switch__item is-selected" type="button" aria-pressed="true">
+            かんたん<span class="sr-only">（選択中）</span>
+          </button>
+          <button class="mode-switch__item" type="button" aria-pressed="false">むずかしい</button>
+        </div>
+
+        <!-- 難易度の ★（.stars）。選択肢ごとに幅が違うので .mode-switch--fit で中身の幅に置く。
+             記号はボタンの aria-label に任せて aria-hidden にする -->
+        <div class="mode-switch mode-switch--compact mode-switch--fit" role="group" aria-label="難易度（★）">
+          <button class="mode-switch__item is-selected" type="button" aria-pressed="true" aria-label="難易度: 全部">
+            全部<span class="sr-only">（選択中）</span>
+          </button>
+          <button class="mode-switch__item" type="button" aria-pressed="false" aria-label="難易度: ★1">
+            <span class="stars" aria-hidden="true">★</span>
+          </button>
+          <button class="mode-switch__item" type="button" aria-pressed="false" aria-label="難易度: ★2">
+            <span class="stars" aria-hidden="true">★★</span>
+          </button>
+          <button class="mode-switch__item" type="button" aria-pressed="false" aria-label="難易度: ★3">
+            <span class="stars" aria-hidden="true">★★★</span>
+          </button>
+        </div>
+
+        <ul class="pref-grid">
+          <li><button class="pref-grid__item" type="button">北海道</button></li>
+          <li><button class="pref-grid__item" type="button">青森県</button></li>
+          <li><button class="pref-grid__item" type="button">岩手県</button></li>
+          <li><button class="pref-grid__item" type="button">宮城県</button></li>
+          <li><button class="pref-grid__item" type="button">秋田県</button></li>
+          <li><button class="pref-grid__item" type="button">山形県</button></li>
+          <li><button class="pref-grid__item" type="button">福島県</button></li>
+          <li><button class="pref-grid__item" type="button">茨城県</button></li>
+          <li><button class="pref-grid__item" type="button">栃木県</button></li>
+          <li><button class="pref-grid__item" type="button">群馬県</button></li>
+          <li><button class="pref-grid__item" type="button">埼玉県</button></li>
+          <li>
+            <button class="pref-grid__item is-selected" type="button" aria-pressed="true">
+              千葉県<span class="sr-only">（選択中）</span>
+            </button>
+          </li>
+          <li><button class="pref-grid__item" type="button">東京都</button></li>
+          <li><button class="pref-grid__item" type="button">神奈川県</button></li>
+          <li><button class="pref-grid__item" type="button">新潟県</button></li>
+          <li><button class="pref-grid__item" type="button">富山県</button></li>
+          <li><button class="pref-grid__item" type="button">石川県</button></li>
+          <li><button class="pref-grid__item" type="button">福井県</button></li>
+          <li><button class="pref-grid__item" type="button">山梨県</button></li>
+          <li><button class="pref-grid__item" type="button">長野県</button></li>
+          <li><button class="pref-grid__item" type="button">岐阜県</button></li>
+          <li><button class="pref-grid__item" type="button">静岡県</button></li>
+          <li><button class="pref-grid__item" type="button">愛知県</button></li>
+          <li><button class="pref-grid__item" type="button">三重県</button></li>
+          <li><button class="pref-grid__item" type="button">滋賀県</button></li>
+          <li><button class="pref-grid__item" type="button">京都府</button></li>
+          <li><button class="pref-grid__item" type="button">大阪府</button></li>
+          <li><button class="pref-grid__item" type="button">兵庫県</button></li>
+          <li><button class="pref-grid__item" type="button">奈良県</button></li>
+          <li><button class="pref-grid__item" type="button">和歌山県</button></li>
+          <li><button class="pref-grid__item" type="button">鳥取県</button></li>
+          <li><button class="pref-grid__item" type="button">島根県</button></li>
+          <li><button class="pref-grid__item" type="button">岡山県</button></li>
+          <li><button class="pref-grid__item" type="button">広島県</button></li>
+          <li><button class="pref-grid__item" type="button">山口県</button></li>
+          <li><button class="pref-grid__item" type="button">徳島県</button></li>
+          <li><button class="pref-grid__item" type="button">香川県</button></li>
+          <li><button class="pref-grid__item" type="button">愛媛県</button></li>
+          <li><button class="pref-grid__item" type="button">高知県</button></li>
+          <li><button class="pref-grid__item" type="button">福岡県</button></li>
+          <li><button class="pref-grid__item" type="button">佐賀県</button></li>
+          <li><button class="pref-grid__item" type="button">長崎県</button></li>
+          <li><button class="pref-grid__item" type="button">熊本県</button></li>
+          <li><button class="pref-grid__item" type="button">大分県</button></li>
+          <li><button class="pref-grid__item" type="button">宮崎県</button></li>
+          <li><button class="pref-grid__item" type="button">鹿児島県</button></li>
+          <li><button class="pref-grid__item" type="button">沖縄県</button></li>
+        </ul>
+
+        <div class="preview-row">
+          <button class="btn btn--primary" type="button">この範囲で出題</button>
+          <button class="btn btn--ghost" type="button">全国にもどす</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="preview-label">③ 出題</p>
+    <div class="board">
+      <section class="paper">
+        <header class="paper__header">
+          <h2 class="paper__title">第一問</h2>
+          <div class="field">
+            <span class="field__label">なまえ</span>
+            <input class="field__input" type="text" value="かわい" />
+          </div>
+          <div class="field">
+            <span class="field__label">得点</span>
+            <input class="field__input" type="text" value="30" readonly />
+          </div>
+        </header>
+
+        <p class="timer__label"><span aria-hidden="true">⌛</span> のこり 13 秒</p>
+        <div
+          class="timer"
+          role="progressbar"
+          aria-label="のこり時間"
+          aria-valuenow="65"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <span class="timer__bar" style="width: 65%"></span>
+        </div>
+
+        <p class="q-number">
+          <span class="q-number__text">問三 / 十</span>
+          <span class="stars q-number__stars" role="img" aria-label="難易度 3">★★★</span>
+        </p>
+        <p class="q-prompt">次の地名の読みをひらがなで書け。</p>
+        <p class="q-kanji">匝瑳<span class="q-suffix">［市］</span></p>
+        <p class="q-pref">千葉県</p>
+
+        <label class="sr-only" for="pv-answer">よみ（ひらがな）</label>
+        <input
+          class="answer-input"
+          id="pv-answer"
+          type="text"
+          placeholder="ひらがなで"
+          value="そうさ"
+          aria-describedby="pv-answer-hint"
+        />
+        <p class="answer-hint" id="pv-answer-hint">
+          ローマ字でもひらがなでも入力できます。漢字に変換されても読みに戻ります<span
+            class="answer-hint__mac"
+            >（IME を英数にすると変換なしで打てます）</span
+          >
+        </p>
+
+        <div class="preview-row">
+          <button class="btn btn--primary" type="button">こたえる</button>
+          <button class="btn btn--ghost" type="button">パスする</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="preview-label">④ 結果</p>
+    <p class="preview-note">.review と .ranking が用紙の内側でスクロールする。帯とボタンは常に見える</p>
+    <div class="board">
+      <section class="paper">
+        <header class="paper__header">
+          <h2 class="paper__title">答案返却</h2>
+          <div class="field">
+            <span class="field__label">なまえ</span>
+            <input class="field__input" type="text" value="かわい" />
+          </div>
+          <p class="paper__subtitle">所要 1 分 42 秒 ／ 千葉県・かんたん</p>
+        </header>
+
+        <div class="preview-row">
+          <div class="stamp">
+            <span class="stamp__num">70</span>
+            <span class="stamp__label">テン</span>
+          </div>
+          <p class="q-prompt" style="margin: 0">
+            10 問中 <span class="marker marker--yellow">7 問正解</span>。
+            <span class="pen-comment">合格ラインまであと 1 問！</span>
+          </p>
+        </div>
+
+        <h3 class="paper__section">答案の見直し</h3>
+        <ul class="review">
+          <li class="review__row">
+            <span class="mark mark--correct" aria-hidden="true">○</span>
+            <span class="sr-only">正解</span>
+            <span class="review__q">匝瑳市</span>
+            <span class="review__mine">そうさ</span>
+            <span class="review__answer">正解 そうさ</span>
+          </li>
+          <li class="review__row">
+            <span class="mark mark--wrong" aria-hidden="true">×</span>
+            <span class="sr-only">誤り</span>
+            <span class="review__q">放出東</span>
+            <span class="review__mine">ほうしゅつひがし</span>
+            <span class="review__answer">正解 はなてんひがし</span>
+          </li>
+          <li class="review__row">
+            <span class="mark mark--correct" aria-hidden="true">○</span>
+            <span class="sr-only">正解</span>
+            <span class="review__q">飯山満町</span>
+            <span class="review__mine">はさまちょう</span>
+            <span class="review__answer">正解 はさまちょう</span>
+          </li>
+          <li class="review__row">
+            <span class="mark mark--wrong" aria-hidden="true">×</span>
+            <span class="sr-only">誤り（時間切れ）</span>
+            <span class="review__q">喜連瓜破</span>
+            <span class="review__mine">（時間切れ）</span>
+            <span class="review__answer">正解 きれうりわり</span>
+          </li>
+        </ul>
+
+        <h3 class="paper__section">順位表</h3>
+        <ol class="ranking">
+          <li class="ranking__row">
+            <span class="ranking__rank">1</span>
+            <span class="ranking__name">そうさのぬし</span>
+            <span class="ranking__score">100 点</span>
+            <span class="ranking__time">58.4 秒</span>
+          </li>
+          <li class="ranking__row">
+            <span class="ranking__rank">2</span>
+            <span class="ranking__name">ちばけんみん</span>
+            <span class="ranking__score">90 点</span>
+            <span class="ranking__time">1 分 05 秒</span>
+          </li>
+          <li class="ranking__row is-me">
+            <span class="ranking__rank"><span aria-hidden="true">★</span>3</span>
+            <span class="ranking__name">かわい<span class="sr-only">（あなた）</span></span>
+            <span class="ranking__score">70 点</span>
+            <span class="ranking__time">1 分 42 秒</span>
+          </li>
+          <li class="ranking__row">
+            <span class="ranking__rank">4</span>
+            <span class="ranking__name">なまえのながいひとのばあい</span>
+            <span class="ranking__score">70 点</span>
+            <span class="ranking__time">2 分 01 秒</span>
+          </li>
+        </ol>
+
+        <div class="preview-row">
+          <button class="btn btn--primary" type="button">もう一度</button>
+          <button class="btn btn--ghost" type="button">結果をシェア</button>
+          <button class="btn" type="button">範囲を変える</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="preview-label">⑤ 部品カタログ（1 画面には出ない見本）</p>
+    <p class="preview-note">ここだけは見本の寄せ集めなので、用紙の中がスクロールしてよい</p>
+    <div class="board">
+      <section class="paper">
+        <header class="paper__header">
+          <h2 class="paper__title">部品</h2>
+        </header>
+
+        <p class="preview-h">ボタン</p>
+        <div class="preview-row">
+          <button class="btn btn--primary" type="button">はじめる</button>
+          <button class="btn btn--ghost" type="button">ランキングを見る</button>
+          <button class="btn" type="button">あそびかた</button>
+          <button class="btn btn--primary" type="button" disabled>準備中</button>
+        </div>
+
+        <hr class="preview-hr" />
+
+        <p class="preview-h">残り時間が少ないとき（.is-urgent）</p>
+        <p class="timer__label is-urgent"><span aria-hidden="true">⌛</span> のこり 3 秒</p>
+        <div class="timer is-urgent">
+          <span class="timer__bar" style="width: 15%"></span>
+        </div>
+
+        <hr class="preview-hr" />
+
+        <p class="preview-h">採点の瞬間（赤ペン）</p>
+        <p>
+          <span class="mark mark--correct" aria-hidden="true">○</span>
+          <span class="sr-only">正解</span>
+          <span class="pen-comment">よくできました！</span>
+        </p>
+        <p>
+          <span class="mark mark--wrong" aria-hidden="true">×</span>
+          <span class="sr-only">誤り</span>
+          <span class="pen-comment">おしい！ 正解は「はなてんひがし」</span>
+        </p>
+
+        <hr class="preview-hr" />
+
+        <p class="preview-h">難読の長い地名（375px での折返し確認）</p>
+        <p class="q-kanji">十二月田<span class="q-suffix">［町］</span></p>
+        <p class="q-pref">埼玉県 川口市</p>
+
+        <hr class="preview-hr" />
+
+        <p class="preview-h">マーカーと本文（明朝）</p>
+        <p class="q-prompt">
+          日本の<span class="marker marker--yellow">むずかしい地名</span>を 10 問。
+          読みを<span class="marker marker--pink">ひらがな</span>で書いてください。
+          制限時間は 1 問 <span class="marker marker--blue">20 秒</span>です。
+        </p>
+      </section>
+    </div>
+
+    <p class="preview-label">⑤ 下タブバー（.tabbar）</p>
+    <p class="preview-note">
+      タブバーは本番では .board の中・.paper の外に position: fixed で 1 本だけ置く（この見本だけ
+      流し込みに戻してある）。現在地は .is-current ＋ aria-current="page" の両方で示す。
+      高さは --tabbar-h（56px）、タブ本体は --tabbar-tab-h（46px）で、差の 10px が黒板色に残る。
+      タブは線の絵（.tabbar__icon）と字（.tabbar__label・14px）の 2 段
+    </p>
+    <div class="board preview-tabbar">
+      <section class="paper">
+        <header class="paper__header">
+          <h2 class="paper__title">答案</h2>
+          <!-- 見出し行の右端。.paper__help（丸い「？」）と同じ位置の作法 -->
+          <span class="paper__share"><button class="btn btn--ghost" type="button">共有</button></span>
+        </header>
+        <p>用紙の中に「タイトルへ戻る／範囲・科目へ／表紙へ」は置かない。戻る導線は下のタブバー 1 本。</p>
+      </section>
+
+      <nav class="tabbar" aria-label="メインメニュー">
+        <a class="tabbar__item" href="#/"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M14 7l3 3" /></svg><span class="tabbar__label">検定</span></a>
+        <a class="tabbar__item" href="#/atlas"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /></svg><span class="tabbar__label">地名帳</span></a>
+        <a class="tabbar__item" href="#/ranking"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10" /></svg><span class="tabbar__label">順位</span></a>
+        <a class="tabbar__item is-current" href="#/review" aria-current="page"><svg class="tabbar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6" /><path d="M4 4v5h5" /></svg><span class="tabbar__label">見直し</span></a>
+      </nav>
+    </div>
+
+    <p class="preview-note">
+      住所データ: デジタル庁「アドレス・ベース・レジストリ」（abr20260925）を加工して作成。<br />
+      これはテーマのスタイルガイドで、アプリ本体ではありません。正本の CSS は
+      <code>src/styles/tokens.css</code> ／ <code>src/styles/theme.css</code>。
+    </p>
+  </body>
+</html>
